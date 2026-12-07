@@ -230,6 +230,21 @@ jobs:
                       { type: "text", text: "tst-manual", marks: [ { type: "code" } ] },
                       { type: "text", text: " skill." }
                     ] },
+                    { type: "paragraph", content: [
+                      { type: "text", text: "Pre-authorized: ", marks: [ { type: "strong" } ] },
+                      { type: "text", text: "implement without asking for approval. Open the PR and mark it ready for review once CI is green. Stop and ask on this ticket before opening a PR only if:" }
+                    ] },
+                    { type: "bulletList", content: [
+                      { type: "listItem", content: [ { type: "paragraph", content: [ { type: "text", text:
+                        "a template change conflicts with project-specific code or config in a way that would be destructive, such as overwriting or removing something the project relies on"
+                      } ] } ] },
+                      { type: "listItem", content: [ { type: "paragraph", content: [ { type: "text", text:
+                        "applying a template change means adapting it to the project's structure in a way that departs non-trivially from what the template did"
+                      } ] } ] }
+                    ] },
+                    { type: "paragraph", content: [ { type: "text", text:
+                      "Routine adaptation goes in the PR description, not in a question beforehand. That includes rejected hunks with obvious intent, mirroring changes into packages the template doesn't model, and version bumps that keep syncpack happy."
+                    } ] },
                     { type: "paragraph", content: [ { type: "text", text:
                       "Done when a PR updating .lastsync is merged, or the sync is confirmed unnecessary and this ticket is closed."
                     } ] },
